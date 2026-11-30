@@ -49,12 +49,27 @@ An article with no roster name match creates no audit pair. Deduplication merges
 - The roster accepts JSON or UTF-8 CSV exported from a spreadsheet. The fields are `id,name,aliases,organizations,roles`. JSON uses lists for the last three. CSV uses pipe-separated values. Use persistent person IDs and only necessary professional identifiers.
 - The frozen article contract is JSON with `id,source,url,title,date,excerpt`. Dates use ISO `YYYY-MM-DD` and the window is inclusive. Keep article IDs unique and stable. Feed article IDs are derived from source URL.
 - For live collection, copy `config/feeds.example.json` to `private/feeds.json` and replace placeholders with approved, publicly accessible RSS 2.0 or Atom URLs. Copy `config/demo.json` to `private/settings.json`, set the date range and remove the synthetic notice. Put a UTF-8 roster export at `private/roster.csv`. Then run `python -m tracker --roster private/roster.csv --config private/settings.json --feeds private/feeds.json --output run/live`. Only configured feed endpoints are requested. Their entries supply URLs, dates, headlines, and excerpts. The tracker uses dates in UTC for timestamped entries. Requests time out after 10 seconds. An exit code of 2 means there is partial data or a source/entry failure and output was still written. An exit code of 1 means input or output processing failed.
-- Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting, a live feed run, email delivery, K2/JAIS access, translation and scheduler operation were not validated. There is no LinkedIn integration.
+- Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting, a live feed run, email delivery, live K2 Horizon inference, JAIS access, translation and scheduler operation were not validated. There is no LinkedIn integration.
+
+## Optional K2 Horizon review suggestions
+
+The tracker supports the [IFM K2 Horizon suite](https://ifm.ai/k2/press-release/) through a configured OpenAI-compatible chat endpoint. The example selects [IFM K2 Horizon 7B](https://huggingface.co/IFM/K2-Horizon-7B). It sends each unresolved article’s headline and excerpt once, adds a suggested category and exact supporting quote to the queue and audit, and leaves match decisions with the existing rules and human reviewer. Exact quote validation confirms the text occurs in the input. Reviewers still need to judge whether it supports the category. The request excludes the roster, identity evidence, and reviewer notes.
+
+Get an approved hosted K2 Horizon endpoint or follow the model card’s serving guide. For a reproducible self-hosted starting point, the card lists SGLang with the K2 Horizon reasoning parser and revision `85d46bbaf6ecd844a8ef61991f6e492d4faf4179`. Model downloads and suitable accelerator hardware are required for self-hosting. A hosted endpoint may require a credential and usage charges. Use the model ID advertised by that endpoint, which may differ from the Hugging Face ID. The tracker does not download model weights.
+
+When a local OpenAI-compatible server is listening on port 8000 with the example model ID, run:
+
+```sh
+python -m tracker --k2-horizon-config config/k2-horizon.example.json --output run/horizon
+```
+
+For a hosted server, copy the template to `private/k2-horizon.json`, set the full HTTPS chat-completions URL and model ID, and set `api_key_env` to an environment variable holding your key when required. Pass that file to `--k2-horizon-config`. An unavailable endpoint or invalid model answer leaves the case queued with an error and returns exit code 2 after writing the outputs. The adapter was tested with simulated responses. The submitted benchmark uses the offline path and makes no claim about live K2 Horizon performance.
 
 ## Project layout
 
 - `tracker/__main__.py`: CLI, input selection, file outputs.
 - `tracker/feeds.py`: RSS/Atom fetching and parsing with explicit error records.
+- `tracker/horizon.py`: optional K2 Horizon chat adapter for review suggestions.
 - `tracker/model.py`: bilingual text normalization and supervised milestone classifier.
 - `tracker/core.py`: contextual identity gate, review decisions, deduplication and digest generation.
 - `data/`: versioned synthetic roster, frozen articles and separate training text.

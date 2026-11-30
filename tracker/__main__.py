@@ -7,6 +7,7 @@ import sys
 
 from tracker.core import apply_reviews, candidates, digest, render_digest
 from tracker.feeds import fetch_feeds
+from tracker.horizon import HorizonClient, annotate_queue
 from tracker.model import EventModel
 
 
@@ -38,6 +39,7 @@ def main():
     parser.add_argument("--config", default="config/demo.json")
     parser.add_argument("--feeds", help="Source configuration JSON. Replaces frozen input.")
     parser.add_argument("--reviews", help="JSON decisions for queued pairs")
+    parser.add_argument("--k2-horizon-config", help="Optional K2 Horizon endpoint JSON for review suggestions")
     parser.add_argument("--output", default="run")
     args = parser.parse_args()
     try:
@@ -50,6 +52,10 @@ def main():
         rows = candidates(read_roster(args.roster), articles, model, settings, "context")
         if args.reviews:
             apply_reviews(rows, load(args.reviews))
+        k2_errors = {}
+        if args.k2_horizon_config:
+            client = HorizonClient(load(args.k2_horizon_config))
+            k2_errors = annotate_queue(rows, client)
         accepted = digest(rows, settings["dedup_days"])
         folder = Path(args.output)
         folder.mkdir(parents=True, exist_ok=True)
@@ -63,7 +69,9 @@ def main():
         return 1
     print(f"{len(articles)} articles, {len(accepted)} digest events, "
           f"{sum(row['status'] == 'review' for row in rows)} queued, {len(errors)} source errors")
-    return 2 if errors else 0
+    if k2_errors:
+        print(f"{len(k2_errors)} K2 Horizon article requests failed. See queue.json.", file=sys.stderr)
+    return 2 if errors or k2_errors else 0
 
 
 if __name__ == "__main__":

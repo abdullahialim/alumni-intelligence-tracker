@@ -1,0 +1,7 @@
+{
+  "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+  "model": "IFM/K2-Horizon-7B",
+  "api_key_env": null,
+  "timeout_seconds": 45,
+  "max_tokens": 1024
+}
