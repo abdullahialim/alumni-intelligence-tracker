@@ -1,0 +1,7 @@
+{
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "event_threshold": 0.55,
+  "dedup_days": 7,
+  "dataset_notice": "Fictional sample. Source links are placeholders."
+}

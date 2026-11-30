@@ -1,0 +1,258 @@
+[
+  {
+    "id": "a01",
+    "title": "Mariam Al-Nouri appointed chair of Cedar Transit",
+    "excerpt": "Cedar Transit announced that its operations director takes up the board chair role.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a01",
+    "date": "2026-11-03"
+  },
+  {
+    "id": "a02",
+    "title": "Mariam Al-Nouri appointed chair of Cedar Transit",
+    "excerpt": "The Cedar Transit board confirmed the appointment to its chair position.",
+    "source": "Sample Wire",
+    "url": "https://example.org/sample/a02",
+    "date": "2026-11-03"
+  },
+  {
+    "id": "a03",
+    "title": "مريم النوري تفوز بجائزة الابتكار",
+    "excerpt": "مديرة العمليات في سيدر للنقل حصلت على جائزة تقديرا لمشروع النقل.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a03",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "a04",
+    "title": "Mariam Al Nouri wins a design award",
+    "excerpt": "The freelance textile artist was honored with a prize at a craft show.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a04",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "a05",
+    "title": "Cedar Transit publishes its routine quarterly update",
+    "excerpt": "Mariam Al Nouri, operations director, was quoted in the routine update about normal operations.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a05",
+    "date": "2026-11-05"
+  },
+  {
+    "id": "a06",
+    "title": "Omar Haddad launches AI pilot at Blue Dune Energy",
+    "excerpt": "The new machine learning system is intended to cut processing times.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a06",
+    "date": "2026-11-05"
+  },
+  {
+    "id": "a07",
+    "title": "عمر حداد ألقى كلمة رئيسية",
+    "excerpt": "تحدث مدير البحوث في بلو ديون للطاقة في مؤتمر الخدمات.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a07",
+    "date": "2026-11-06"
+  },
+  {
+    "id": "a08",
+    "title": "Omar Haddad wins national award",
+    "excerpt": "The university photographer receives the award for a landscape portfolio.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a08",
+    "date": "2026-11-06"
+  },
+  {
+    "id": "a09",
+    "title": "Omar Haddad named executive director at Fern Research",
+    "excerpt": "The appointment came after he left Blue Dune earlier this year.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a09",
+    "date": "2026-11-07"
+  },
+  {
+    "id": "a10",
+    "title": "Harbor Health announces an AI pilot",
+    "excerpt": "Chief digital officer Lina Mansour leads the rollout of artificial intelligence for claims processing.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a10",
+    "date": "2026-11-07"
+  },
+  {
+    "id": "a11",
+    "title": "لينا منصور في دليل الموظفين",
+    "excerpt": "ورد اسم مديرة التحول الرقمي في دليل الموظفين في هاربور للصحة.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a11",
+    "date": "2026-11-08"
+  },
+  {
+    "id": "a12",
+    "title": "Lina Mansour speaks on a panel",
+    "excerpt": "The designer addressed delegates at a fashion conference.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a12",
+    "date": "2026-11-08"
+  },
+  {
+    "id": "a13",
+    "title": "Lina Mansour quoted in a hospital closure statement",
+    "excerpt": "Harbor Health issued a regular service update. The chief digital officer commented on normal operations.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a13",
+    "date": "2026-11-09"
+  },
+  {
+    "id": "a14",
+    "title": "Samir Nasser confirmed keynote speaker",
+    "excerpt": "Atlas Water announced the innovation lead will speak at the infrastructure forum.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a14",
+    "date": "2026-11-09"
+  },
+  {
+    "id": "a15",
+    "title": "سمير ناصر يفوز بجائزة التميز",
+    "excerpt": "حصل رئيس الابتكار في أطلس للمياه على جائزة في الحفل السنوي.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a15",
+    "date": "2026-11-10"
+  },
+  {
+    "id": "a16",
+    "title": "Samir Nasser appears on attendee list",
+    "excerpt": "Atlas Water listed the innovation lead as an attendee at a routine meeting.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a16",
+    "date": "2026-11-10"
+  },
+  {
+    "id": "a17",
+    "title": "Noura Salim appointed Juniper Learning executive director",
+    "excerpt": "The board named the program director to a new leadership role.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a17",
+    "date": "2026-11-11"
+  },
+  {
+    "id": "a18",
+    "title": "نورة سالم تحدثت في جلسة حوارية",
+    "excerpt": "مديرة البرامج في جونيبر للتعليم شاركت متحدثة في منتدى التدريب.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a18",
+    "date": "2026-11-11"
+  },
+  {
+    "id": "a19",
+    "title": "Noura Salim receives an award",
+    "excerpt": "The community radio host was honored with a prize for a morning program.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a19",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "a20",
+    "title": "Aster Logistics rolls out machine learning",
+    "excerpt": "Technology director Tariq Rahman leads rollout of artificial intelligence for fleet demand forecasting.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a20",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "a21",
+    "title": "طارق رحمن يشارك في اجتماع دوري",
+    "excerpt": "حضر مدير التقنية اجتماعا دوريا في مقر أستر للخدمات اللوجستية.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a21",
+    "date": "2026-11-13"
+  },
+  {
+    "id": "a22",
+    "title": "Tariq Rahman named keynote speaker",
+    "excerpt": "Aster Logistics sponsored the conference. The keynote speaker was an unaffiliated musician with the same name.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a22",
+    "date": "2026-11-13"
+  },
+  {
+    "id": "a23",
+    "title": "Hana Qassem speaks on a panel at Meridian Civic Lab",
+    "excerpt": "The policy director addresses delegates in a discussion at the annual civic forum.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a23",
+    "date": "2026-11-14"
+  },
+  {
+    "id": "a24",
+    "title": "هناء قاسم تتولى منصبا جديدا",
+    "excerpt": "تم تعيينها مديرة للبرامج في مؤسسة مستقلة بعد انتقالها من مختبر ميريديان.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a24",
+    "date": "2026-11-14"
+  },
+  {
+    "id": "a25",
+    "title": "Y. Karim wins research award",
+    "excerpt": "Red Maple Finance's data director was honored with a prize for a research paper.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a25",
+    "date": "2026-11-15"
+  },
+  {
+    "id": "a26",
+    "title": "يوسف كريم يطلق نظام ذكاء اصطناعي",
+    "excerpt": "مدير البيانات في ريد مابل للتمويل بدأ تطبيق الذكاء الاصطناعي لمعالجة المعاملات.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a26",
+    "date": "2026-11-15"
+  },
+  {
+    "id": "a27",
+    "title": "Yusuf Karim gives a keynote",
+    "excerpt": "The retired football coach addresses delegates at a sports conference.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a27",
+    "date": "2026-11-16"
+  },
+  {
+    "id": "a28",
+    "title": "Regional science council elects new chair",
+    "excerpt": "The council announced a leadership appointment.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a28",
+    "date": "2026-11-16"
+  },
+  {
+    "id": "a29",
+    "title": "مؤتمر تقني يستضيف متحدثين دوليين",
+    "excerpt": "لم ترد في البيان أسماء أعضاء مجتمع الخريجين.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a29",
+    "date": "2026-11-17"
+  },
+  {
+    "id": "a30",
+    "title": "Aster Logistics issues service bulletin",
+    "excerpt": "Aster Logistics posted office opening hours for the new month.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a30",
+    "date": "2026-11-17"
+  },
+  {
+    "id": "a31",
+    "title": "Hana Qassem receives innovation award",
+    "excerpt": "The Meridian Civic Lab policy director was honored with a prize.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a31",
+    "date": "2026-10-29"
+  },
+  {
+    "id": "a32",
+    "title": "Yusuf Karim confirmed keynote speaker",
+    "excerpt": "Red Maple Finance reported that its data director will speak at the regional forum.",
+    "source": "Sample Press",
+    "url": "https://example.org/sample/a32",
+    "date": "2026-11-18"
+  }
+]

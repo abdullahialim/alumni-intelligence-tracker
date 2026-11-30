@@ -1,1 +1,67 @@
-# alumni-intelligence-tracker
+# AI-Powered Alumni Intelligence Tracker
+
+A command-line prototype for the MBZUAI Academy. It scans a frozen article corpus or operator-configured public feeds, matches English and Arabic name variants against a roster, classifies milestones, and exports a source-linked HTML digest and review queue.
+
+## Project and contributions
+
+| Team member | Contribution |
+| --- | --- |
+| Abdullahi Alim | Project proposal, Academy use case, intended users and original evaluation objectives |
+
+The prototype, synthetic inputs, tests, evaluation code and report draft were developed with AI assistance after the proposal. Evaluation labels were constructed with the fictional scenarios and have no independent human adjudication. All sample names, employers, events and links are fictional.
+
+## Requirements and clean setup
+
+Tested on Debian GNU/Linux 13.7 (x86-64), CPython 3.12.14. Use Python 3.12 or newer and a standard CPU laptop. The demo uses no GPU, packages, credentials, paid APIs or network. An ordinary browser opens the generated digest. The checkout runs in place. An isolated environment can be set up with:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m tracker
+python -m unittest discover -s tests -v
+python -m evaluation.run --output run/reproduced-results.json
+diff -u evaluation/results.json run/reproduced-results.json
+```
+
+On Windows PowerShell, use `py -3.12 -m venv .venv`, substitute `.venv\Scripts\python.exe` for `python`, and use `Compare-Object (Get-Content evaluation/results.json) (Get-Content run/reproduced-results.json)` in place of `diff`. The Windows instructions have not been tested.
+
+## Use
+
+1. Run `python -m tracker` from the repository root. Open `run/digest.html` in your browser.
+2. Inspect `run/queue.json` for uncertain cases. Inspect the original excerpt and source plus the roster evidence. For your own roster and feeds, evaluate the linked source before deciding.
+3. Save decisions in JSON using `config/reviews.example.json` as a template. Each entry names a queued `pair_id`, uses `accepted` or `rejected`, and carries a decision note. Accepted cases must also specify an event category.
+4. Run `python -m tracker --reviews config/reviews.example.json --output run/reviewed`. Compare the reviewed digest with the original. The included example deliberately demonstrates how one fictional career move passes human review. No review decisions are used in the reported automated comparison.
+
+| Output | Contents |
+| --- | --- |
+| `digest.html` | Latest first, source-linked items, original excerpts, suggested follow-up |
+| `events.json` | Digest records with machine-readable fields |
+| `audit.json` | Every matched candidate, including rejected, queued and duplicate pairs |
+| `queue.json` | Unresolved candidates and their evidence |
+| `source_errors.json` | Per-feed request/parsing errors and malformed entries |
+
+An article with no roster name match creates no audit pair. Deduplication merges accepted records for the same person and event class only when URL or normalized headline matches within the configured date window. It keeps the earliest record and links suppressed pairs in the audit. Cross-language and paraphrased duplicates can pass through.
+
+## Configuration and live inputs
+
+- See `python -m tracker --help` for all flags. The default files reproduce the frozen demo.
+- The roster accepts JSON or UTF-8 CSV exported from a spreadsheet. The fields are `id,name,aliases,organizations,roles`. JSON uses lists for the last three. CSV uses pipe-separated values. Use persistent person IDs and only necessary professional identifiers.
+- The frozen article contract is JSON with `id,source,url,title,date,excerpt`. Dates use ISO `YYYY-MM-DD` and the window is inclusive. Keep article IDs unique and stable. Feed article IDs are derived from source URL.
+- For live collection, copy `config/feeds.example.json` to `private/feeds.json` and replace placeholders with approved, publicly accessible RSS 2.0 or Atom URLs. Copy `config/demo.json` to `private/settings.json`, set the date range and remove the synthetic notice. Put a UTF-8 roster export at `private/roster.csv`. Then run `python -m tracker --roster private/roster.csv --config private/settings.json --feeds private/feeds.json --output run/live`. Only configured feed endpoints are requested. Their entries supply URLs, dates, headlines, and excerpts. The tracker uses dates in UTC for timestamped entries. Requests time out after 10 seconds. An exit code of 2 means there is partial data or a source/entry failure and output was still written. An exit code of 1 means input or output processing failed.
+- Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting, a live feed run, email delivery, K2/JAIS access, translation and scheduler operation were not validated. There is no LinkedIn integration.
+
+## Project layout
+
+- `tracker/__main__.py`: CLI, input selection, file outputs.
+- `tracker/feeds.py`: RSS/Atom fetching and parsing with explicit error records.
+- `tracker/model.py`: bilingual text normalization and supervised milestone classifier.
+- `tracker/core.py`: contextual identity gate, review decisions, deduplication and digest generation.
+- `data/`: versioned synthetic roster, frozen articles and separate training text.
+- `config/`: demo settings and source/review templates.
+- `tests/`: unit and CLI integration tests.
+- `evaluation/`: separately stored labels, metric implementation, frozen results and evaluation protocol.
+
+## Evaluation
+
+Read [evaluation/README.md](evaluation/README.md) for the exact denominators, scope, findings and independent-review procedure. The recorded comparison runs both methods with the same articles, roster, classifier, deduplication and cutoff. The name-only baseline bypasses only the identity-evidence gate. The default gate raises precision from 16/22 to 15/16 while reducing fixture recall from 15/16 to 14/16. The default narrowly misses the proposal's 95% precision target. These are sample results. The feed tests use offline responses, and the sample does not measure live coverage or editorial judgment.

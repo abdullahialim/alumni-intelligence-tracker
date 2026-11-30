@@ -1,0 +1,242 @@
+[
+  {
+    "category": "appointment",
+    "text": "appointed director takes up a new leadership role on Monday"
+  },
+  {
+    "category": "appointment",
+    "text": "board names a new chief executive to lead operations"
+  },
+  {
+    "category": "appointment",
+    "text": "named executive director after a board appointment"
+  },
+  {
+    "category": "appointment",
+    "text": "joins as chief officer in a leadership appointment"
+  },
+  {
+    "category": "appointment",
+    "text": "promoted to director and appointed to the board"
+  },
+  {
+    "category": "appointment",
+    "text": "appointed chair in leadership succession"
+  },
+  {
+    "category": "appointment",
+    "text": "تعيين رئيس تنفيذي جديد لقيادة الشركة"
+  },
+  {
+    "category": "appointment",
+    "text": "عين مجلس الإدارة مديرا تنفيذيا جديدا"
+  },
+  {
+    "category": "appointment",
+    "text": "تعيين مديرة جديدة للعمليات وتولي المنصب"
+  },
+  {
+    "category": "appointment",
+    "text": "تولى منصب رئيس مجلس الإدارة بعد التعيين"
+  },
+  {
+    "category": "appointment",
+    "text": "تم تعيينه مديرا للبحوث"
+  },
+  {
+    "category": "appointment",
+    "text": "تم تعيينها مديرة للبرامج"
+  },
+  {
+    "category": "award",
+    "text": "wins award for outstanding research"
+  },
+  {
+    "category": "award",
+    "text": "receives innovation award at the annual ceremony"
+  },
+  {
+    "category": "award",
+    "text": "honored with a prize for pioneering work"
+  },
+  {
+    "category": "award",
+    "text": "wins national excellence prize"
+  },
+  {
+    "category": "award",
+    "text": "recipient of the leadership award"
+  },
+  {
+    "category": "award",
+    "text": "presented with an award for service"
+  },
+  {
+    "category": "award",
+    "text": "تفوز بجائزة الابتكار في الحفل السنوي"
+  },
+  {
+    "category": "award",
+    "text": "حصل على جائزة التميز تقديرا لجهوده"
+  },
+  {
+    "category": "award",
+    "text": "فازت بجائزة وطنية في البحث العلمي"
+  },
+  {
+    "category": "award",
+    "text": "تكريم الفائز بجائزة القيادة"
+  },
+  {
+    "category": "award",
+    "text": "نال جائزة العمل التطوعي"
+  },
+  {
+    "category": "award",
+    "text": "تكريم بجائزة التميز للبيانات"
+  },
+  {
+    "category": "speaking",
+    "text": "delivers keynote speech at the annual summit"
+  },
+  {
+    "category": "speaking",
+    "text": "speaks on a panel at the conference"
+  },
+  {
+    "category": "speaking",
+    "text": "confirmed keynote speaker at the digital forum"
+  },
+  {
+    "category": "speaking",
+    "text": "addresses delegates at a public conference"
+  },
+  {
+    "category": "speaking",
+    "text": "joins a panel discussion as a speaker"
+  },
+  {
+    "category": "speaking",
+    "text": "presents a keynote address to forum attendees"
+  },
+  {
+    "category": "speaking",
+    "text": "ألقى كلمة رئيسية في المؤتمر السنوي"
+  },
+  {
+    "category": "speaking",
+    "text": "تحدثت في جلسة حوارية في المنتدى"
+  },
+  {
+    "category": "speaking",
+    "text": "شارك متحدثا في مؤتمر الابتكار"
+  },
+  {
+    "category": "speaking",
+    "text": "متحدث رئيسي في قمة التقنية"
+  },
+  {
+    "category": "speaking",
+    "text": "ألقى كلمة في مؤتمر الخدمات"
+  },
+  {
+    "category": "speaking",
+    "text": "تحدث في جلسة حوارية حول السياسات"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "deploys artificial intelligence to improve service delivery"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "launches an AI pilot for workflow automation"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "uses machine learning to cut processing times"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "introduces AI system to automate claims processing"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "leads rollout of artificial intelligence for demand forecasting"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "starts deploying machine learning across operations"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "إطلاق نظام ذكاء اصطناعي لتحسين الخدمات"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "تطبيق الذكاء الاصطناعي لأتمتة معالجة الطلبات"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "أطلق مشروع ذكاء اصطناعي لتحسين الكفاءة"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "يستخدم التعلم الآلي للتنبؤ بالطلب"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "إطلاق مشروع تجريبي للذكاء الاصطناعي"
+  },
+  {
+    "category": "ai_adoption",
+    "text": "تطبيق نظام ذكاء اصطناعي لمعالجة المعاملات"
+  },
+  {
+    "category": "other",
+    "text": "attends a routine meeting at headquarters"
+  },
+  {
+    "category": "other",
+    "text": "listed in a staff directory as a contact"
+  },
+  {
+    "category": "other",
+    "text": "attends neighborhood event as a guest"
+  },
+  {
+    "category": "other",
+    "text": "quoted in a routine update on normal operations"
+  },
+  {
+    "category": "other",
+    "text": "routine quarterly update with no new announcement"
+  },
+  {
+    "category": "other",
+    "text": "appears on the list of attendees"
+  },
+  {
+    "category": "other",
+    "text": "حضر اجتماعا دوريا في مقر الشركة"
+  },
+  {
+    "category": "other",
+    "text": "ورد الاسم في دليل الموظفين"
+  },
+  {
+    "category": "other",
+    "text": "شارك بصفته ضيفا في زيارة اعتيادية"
+  },
+  {
+    "category": "other",
+    "text": "نشرت الشركة تحديثا دوريا حول العمل"
+  },
+  {
+    "category": "other",
+    "text": "ظهر الاسم في قائمة الحضور"
+  },
+  {
+    "category": "other",
+    "text": "حضر لقاء دوريا حول العمليات"
+  }
+]

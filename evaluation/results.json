@@ -1,0 +1,177 @@
+{
+  "fixture_version": "1",
+  "roster_size": 8,
+  "articles": 32,
+  "expected_events": 16,
+  "methods": {
+    "name-only": {
+      "match_precision": {
+        "numerator": 16,
+        "denominator": 22,
+        "rate": 0.727273
+      },
+      "fixture_event_recall": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "digest_relevance": {
+        "numerator": 15,
+        "denominator": 21,
+        "rate": 0.714286
+      },
+      "queued": 0,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p1:a04",
+        "p2:a08",
+        "p3:a12",
+        "p5:a19",
+        "p6:a22",
+        "p8:a27"
+      ]
+    },
+    "context": {
+      "match_precision": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "fixture_event_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "digest_relevance": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.933333
+      },
+      "queued": 6,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e05",
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p6:a22"
+      ]
+    }
+  },
+  "threshold_sensitivity": {
+    "0.4": {
+      "match_precision": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "fixture_event_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "digest_relevance": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.933333
+      },
+      "queued": 6,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e05",
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p6:a22"
+      ]
+    },
+    "0.55": {
+      "match_precision": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "fixture_event_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "digest_relevance": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.933333
+      },
+      "queued": 6,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e05",
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p6:a22"
+      ]
+    },
+    "0.75": {
+      "match_precision": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      },
+      "fixture_event_recall": {
+        "numerator": 14,
+        "denominator": 16,
+        "rate": 0.875
+      },
+      "digest_relevance": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.933333
+      },
+      "queued": 6,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e05",
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p6:a22"
+      ]
+    },
+    "0.9": {
+      "match_precision": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.933333
+      },
+      "fixture_event_recall": {
+        "numerator": 13,
+        "denominator": 16,
+        "rate": 0.8125
+      },
+      "digest_relevance": {
+        "numerator": 13,
+        "denominator": 14,
+        "rate": 0.928571
+      },
+      "queued": 10,
+      "candidates": 27,
+      "duplicates_suppressed": 1,
+      "missed_event_ids": [
+        "e05",
+        "e13",
+        "e14"
+      ],
+      "wrong_identity_pairs": [
+        "p6:a22"
+      ]
+    }
+  }
+}

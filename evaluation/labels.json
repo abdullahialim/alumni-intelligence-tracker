@@ -1,0 +1,170 @@
+[
+  {
+    "pair_id": "p1:a01",
+    "correct_identity": true,
+    "category": "appointment",
+    "event_id": "e01"
+  },
+  {
+    "pair_id": "p1:a02",
+    "correct_identity": true,
+    "category": "appointment",
+    "event_id": "e01"
+  },
+  {
+    "pair_id": "p1:a03",
+    "correct_identity": true,
+    "category": "award",
+    "event_id": "e02"
+  },
+  {
+    "pair_id": "p1:a04",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p1:a05",
+    "correct_identity": true,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p2:a06",
+    "correct_identity": true,
+    "category": "ai_adoption",
+    "event_id": "e03"
+  },
+  {
+    "pair_id": "p2:a07",
+    "correct_identity": true,
+    "category": "speaking",
+    "event_id": "e04"
+  },
+  {
+    "pair_id": "p2:a08",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p2:a09",
+    "correct_identity": true,
+    "category": "appointment",
+    "event_id": "e05"
+  },
+  {
+    "pair_id": "p3:a10",
+    "correct_identity": true,
+    "category": "ai_adoption",
+    "event_id": "e06"
+  },
+  {
+    "pair_id": "p3:a11",
+    "correct_identity": true,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p3:a12",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p3:a13",
+    "correct_identity": true,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p4:a14",
+    "correct_identity": true,
+    "category": "speaking",
+    "event_id": "e07"
+  },
+  {
+    "pair_id": "p4:a15",
+    "correct_identity": true,
+    "category": "award",
+    "event_id": "e08"
+  },
+  {
+    "pair_id": "p4:a16",
+    "correct_identity": true,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p5:a17",
+    "correct_identity": true,
+    "category": "appointment",
+    "event_id": "e09"
+  },
+  {
+    "pair_id": "p5:a18",
+    "correct_identity": true,
+    "category": "speaking",
+    "event_id": "e10"
+  },
+  {
+    "pair_id": "p5:a19",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p6:a20",
+    "correct_identity": true,
+    "category": "ai_adoption",
+    "event_id": "e11"
+  },
+  {
+    "pair_id": "p6:a21",
+    "correct_identity": true,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p6:a22",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p7:a23",
+    "correct_identity": true,
+    "category": "speaking",
+    "event_id": "e12"
+  },
+  {
+    "pair_id": "p7:a24",
+    "correct_identity": true,
+    "category": "appointment",
+    "event_id": "e13"
+  },
+  {
+    "pair_id": "p8:a25",
+    "correct_identity": true,
+    "category": "award",
+    "event_id": "e14"
+  },
+  {
+    "pair_id": "p8:a26",
+    "correct_identity": true,
+    "category": "ai_adoption",
+    "event_id": "e15"
+  },
+  {
+    "pair_id": "p8:a27",
+    "correct_identity": false,
+    "category": "",
+    "event_id": ""
+  },
+  {
+    "pair_id": "p8:a32",
+    "correct_identity": true,
+    "category": "speaking",
+    "event_id": "e16"
+  }
+]

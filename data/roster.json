@@ -1,0 +1,123 @@
+[
+  {
+    "id": "p1",
+    "name": "Mariam Al Nouri",
+    "aliases": [
+      "Mariam Al-Nouri",
+      "مريم النوري"
+    ],
+    "organizations": [
+      "Cedar Transit",
+      "سيدر للنقل"
+    ],
+    "roles": [
+      "operations director",
+      "مديرة العمليات"
+    ]
+  },
+  {
+    "id": "p2",
+    "name": "Omar Haddad",
+    "aliases": [
+      "عمر حداد"
+    ],
+    "organizations": [
+      "Blue Dune Energy",
+      "بلو ديون للطاقة"
+    ],
+    "roles": [
+      "research director",
+      "مدير البحوث"
+    ]
+  },
+  {
+    "id": "p3",
+    "name": "Lina Mansour",
+    "aliases": [
+      "لينا منصور"
+    ],
+    "organizations": [
+      "Harbor Health",
+      "هاربور للصحة"
+    ],
+    "roles": [
+      "chief digital officer",
+      "مديرة التحول الرقمي"
+    ]
+  },
+  {
+    "id": "p4",
+    "name": "Samir Nasser",
+    "aliases": [
+      "سمير ناصر"
+    ],
+    "organizations": [
+      "Atlas Water",
+      "أطلس للمياه"
+    ],
+    "roles": [
+      "innovation lead",
+      "رئيس الابتكار"
+    ]
+  },
+  {
+    "id": "p5",
+    "name": "Noura Salim",
+    "aliases": [
+      "نورة سالم"
+    ],
+    "organizations": [
+      "Juniper Learning",
+      "جونيبر للتعليم"
+    ],
+    "roles": [
+      "program director",
+      "مديرة البرامج"
+    ]
+  },
+  {
+    "id": "p6",
+    "name": "Tariq Rahman",
+    "aliases": [
+      "طارق رحمن"
+    ],
+    "organizations": [
+      "Aster Logistics",
+      "أستر للخدمات اللوجستية"
+    ],
+    "roles": [
+      "technology director",
+      "مدير التقنية"
+    ]
+  },
+  {
+    "id": "p7",
+    "name": "Hana Qassem",
+    "aliases": [
+      "هناء قاسم"
+    ],
+    "organizations": [
+      "Meridian Civic Lab",
+      "مختبر ميريديان"
+    ],
+    "roles": [
+      "policy director",
+      "مديرة السياسات"
+    ]
+  },
+  {
+    "id": "p8",
+    "name": "Yusuf Karim",
+    "aliases": [
+      "يوسف كريم"
+    ],
+    "organizations": [
+      "Red Maple Finance",
+      "ريد مابل للتمويل"
+    ],
+    "roles": [
+      "data director",
+      "مدير البيانات"
+    ]
+  }
+]

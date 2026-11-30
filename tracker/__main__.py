@@ -1,0 +1,70 @@
+"""Command line entry point. No installation or network is needed for the demo."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import sys
+
+from tracker.core import apply_reviews, candidates, digest, render_digest
+from tracker.feeds import fetch_feeds
+from tracker.model import EventModel
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def read_roster(path):
+    path = Path(path)
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        for row in rows:
+            for field in ("aliases", "organizations", "roles"):
+                row[field] = [part.strip() for part in row[field].split("|") if part.strip()]
+        return rows
+    return load(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--roster", default="data/roster.json")
+    parser.add_argument("--articles", default="data/articles.json", help="Frozen article JSON")
+    parser.add_argument("--training", default="data/training.json")
+    parser.add_argument("--config", default="config/demo.json")
+    parser.add_argument("--feeds", help="Source configuration JSON. Replaces frozen input.")
+    parser.add_argument("--reviews", help="JSON decisions for queued pairs")
+    parser.add_argument("--output", default="run")
+    args = parser.parse_args()
+    try:
+        settings = load(args.config)
+        if args.feeds:
+            articles, errors = fetch_feeds(load(args.feeds))
+        else:
+            articles, errors = load(args.articles), []
+        model = EventModel(load(args.training))
+        rows = candidates(read_roster(args.roster), articles, model, settings, "context")
+        if args.reviews:
+            apply_reviews(rows, load(args.reviews))
+        accepted = digest(rows, settings["dedup_days"])
+        folder = Path(args.output)
+        folder.mkdir(parents=True, exist_ok=True)
+        save(folder / "audit.json", rows)
+        save(folder / "queue.json", [row for row in rows if row["status"] == "review"])
+        save(folder / "source_errors.json", errors)
+        save(folder / "events.json", accepted)
+        (folder / "digest.html").write_text(render_digest(accepted, settings, errors), encoding="utf-8")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        print(f"Tracker input or output error: {exc}", file=sys.stderr)
+        return 1
+    print(f"{len(articles)} articles, {len(accepted)} digest events, "
+          f"{sum(row['status'] == 'review' for row in rows)} queued, {len(errors)} source errors")
+    return 2 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
