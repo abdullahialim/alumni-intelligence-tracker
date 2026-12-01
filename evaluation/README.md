@@ -16,9 +16,9 @@ Run `python -m tracker` first to create the run directory, then run `python -m e
 
 The Wilson intervals are descriptive binomial intervals. Articles can repeat people or events. The intervals express small denominators without establishing population uncertainty for these convenience samples.
 
-## Frozen challenge
+## Targeted challenge
 
-`challenge.json` was authored and committed before running the matching changes. `challenge_before.json` records outputs from the prior context implementation. The ten cases cover generated initials, sponsorship wording, reliable affiliation evidence alongside sponsorship, and trusted-source role succession. The role-alert cases check approved publisher, incumbent name and role. They are synthetic, targeted cases. Success does not establish accuracy in a new population or for unrelated wording.
+Ten synthetic challenge cases targeting known failure modes were committed before the revised code ([fixture commit `4391614`](https://github.com/abdullahialim/alumni-intelligence-tracker/commit/4391614b5f2576ee32e8bc4652a3428a0fa98ce3)). The commit order documents the sequence in the repository. `challenge_before.json` records outputs from the prior context implementation. The ten cases cover generated initials, sponsorship wording, reliable affiliation evidence alongside sponsorship, and trusted-source role succession. The role-alert cases check approved publisher, incumbent name and role. They are synthetic, targeted cases. Success does not establish accuracy in a new population or for unrelated wording.
 
 ## Public-record audit
 
