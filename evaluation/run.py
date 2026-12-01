@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
+from evaluation.challenge import challenge_results
+from evaluation.event_metrics import classifier_scores, wilson
 from tracker.__main__ import load
 from tracker.core import candidates, digest, unique_index
 from tracker.model import EventModel
@@ -10,7 +12,8 @@ from tracker.model import EventModel
 
 def metric(numerator, denominator):
     return {"numerator": numerator, "denominator": denominator,
-            "rate": round(numerator / denominator, 6) if denominator else None}
+            "rate": round(numerator / denominator, 6) if denominator else None,
+            "wilson_95": wilson(numerator, denominator)}
 
 
 def evaluate(rows, events, labels):
@@ -46,7 +49,7 @@ def main():
     model = EventModel(load("data/training.json"))
     labels = unique_index(load("evaluation/labels.json"), "pair_id")
     expected_count = len({label["event_id"] for label in labels.values() if label["event_id"]})
-    results = {"fixture_version": "1", "roster_size": len(roster), "articles": len(articles),
+    results = {"fixture_version": "2", "roster_size": len(roster), "articles": len(articles),
                "expected_events": expected_count, "methods": {}, "threshold_sensitivity": {}}
     for method in ("name-only", "context"):
         rows = candidates(roster, articles, model, settings, method)
@@ -56,9 +59,15 @@ def main():
         rows = candidates(roster, articles, model, changed, "context")
         results["threshold_sensitivity"][str(cutoff)] = evaluate(
             rows, digest(rows, changed["dedup_days"]), labels)
+    category_labels = load("evaluation/classifier_labels.json")
+    results["article_classifier"] = classifier_scores(
+        (category_labels[article["id"]], model.predict(f"{article['title']} {article['excerpt']}")[0])
+        for article in articles
+    )
+    results["challenge"] = challenge_results(roster, model, settings)
     output = json.dumps(results, indent=2) + "\n"
     if args.output:
-        args.output.write_text(output, encoding="utf-8")
+        args.output.write_text(output, encoding="utf-8", newline="\n")
     else:
         print(output, end="")
 

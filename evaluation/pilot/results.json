@@ -1,0 +1,113 @@
+{
+  "records": 16,
+  "roster_size": 12,
+  "confirmed_events": 5,
+  "methods": {
+    "name-only": {
+      "candidates": 14,
+      "automatic": 6,
+      "queued": 8,
+      "confirmed_events_in_digest": 1,
+      "confirmed_events_in_queue": 5,
+      "very_relevant_in_digest": 1
+    },
+    "context": {
+      "candidates": 14,
+      "automatic": 5,
+      "queued": 9,
+      "confirmed_events_in_digest": 0,
+      "confirmed_events_in_queue": 5,
+      "very_relevant_in_digest": 1
+    }
+  },
+  "very_relevant": {
+    "automatic": 1,
+    "no_match": 2,
+    "queued": 4
+  },
+  "very_relevant_confirmed_digest": 3,
+  "role_flag_records": [
+    "R15"
+  ],
+  "independent_record_ids": [
+    "R01",
+    "R03",
+    "R08",
+    "R09",
+    "R14",
+    "R15"
+  ],
+  "article_classifier": {
+    "total": 16,
+    "correct": 6,
+    "accuracy": 0.375,
+    "wilson_95": [
+      0.184812,
+      0.61359
+    ],
+    "by_class": {
+      "appointment": {
+        "correct": 3,
+        "total": 4,
+        "accuracy": 0.75
+      },
+      "award": {
+        "correct": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "speaking": {
+        "correct": 0,
+        "total": 2,
+        "accuracy": 0.0
+      },
+      "ai_adoption": {
+        "correct": 1,
+        "total": 3,
+        "accuracy": 0.3333333333333333
+      },
+      "other": {
+        "correct": 2,
+        "total": 7,
+        "accuracy": 0.2857142857142857
+      }
+    },
+    "confusion_matrix": {
+      "appointment": {
+        "appointment": 3,
+        "award": 0,
+        "speaking": 0,
+        "ai_adoption": 1,
+        "other": 0
+      },
+      "award": {
+        "appointment": 0,
+        "award": 0,
+        "speaking": 0,
+        "ai_adoption": 0,
+        "other": 0
+      },
+      "speaking": {
+        "appointment": 1,
+        "award": 0,
+        "speaking": 0,
+        "ai_adoption": 0,
+        "other": 1
+      },
+      "ai_adoption": {
+        "appointment": 1,
+        "award": 0,
+        "speaking": 0,
+        "ai_adoption": 1,
+        "other": 1
+      },
+      "other": {
+        "appointment": 2,
+        "award": 2,
+        "speaking": 1,
+        "ai_adoption": 0,
+        "other": 2
+      }
+    }
+  }
+}

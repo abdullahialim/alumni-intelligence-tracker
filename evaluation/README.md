@@ -1,35 +1,27 @@
 # Evaluation protocol and interpretation
 
-## Frozen benchmark v1
+## Controlled benchmark
 
-Eight fictional profiles, 32 fictional articles, 31 in the November date window, 27 detected name candidates and 16 unique target events. The original proposal contemplated a 30–50-person pilot from a 350-plus community. The committed benchmark is smaller and exercises controlled failure cases. The 60 training passages contain no evaluation article or roster ID. They share milestone vocabulary with the separate scenario articles. The labels describe facts of authored scenarios and are unavailable at inference. They are neither external reporting nor independently obtained judgments.
+The original 32 fictional articles contain 31 in-window records and 16 distinct in-window target events. The 60 training passages contain no evaluation article or roster ID. The scenario labels are authored and are unavailable at inference. A separate article-category file covers all 32 headlines and excerpts, including namesakes, articles without roster matches, and the out-of-window article.
 
-The labels use `pair_id` (person ID and article ID), `correct_identity`, expected `category`, and an `event_id` when a relevant event exists. Articles without any relevant roster story can have no label. The duplicate coverage in a01 and a02 shares event e01. Fixture input dates, thresholds and the source sample version are tracked in Git.
+| Metric | Numerator | Denominator |
+| --- | --- | --- |
+| Match precision | Automatically accepted pairs with a correct identity | All automatically accepted pairs before deduplication |
+| Fixture event recall | Distinct reference events with a correct identity in the digest | All 16 distinct in-window reference events |
+| Digest relevance proxy | Digest items with a correct identity, relevant event, and correct category | All digest items |
+| Article classifier accuracy | Correct predicted article categories | All supplied records, before date and identity filtering |
+| Per-category accuracy | Correct predictions for a reference category | All records with that reference category |
 
-| Metric | Numerator | Denominator | Proposal target |
-| --- | --- | --- | --- |
-| Match precision | Correct identity pairs automatically accepted for a digest candidate | All automatically accepted pairs before deduplication | 95% |
-| Fixture event recall | Unique labeled relevant events represented by a correct identity in the digest | All 16 labeled unique events within the fixture window | 80% |
-| Digest relevance proxy | Digest items for a correct identity and relevant event with the expected event category | All output digest items | 80% |
+Run `python -m tracker` first to create the run directory, then run `python -m evaluation.run --output run/reproduced-results.json`. Both matching methods share inputs, classifier, decision threshold, and deduplication. The current name-only baseline sees the expanded aliases and bypasses the context gate. The revision recovers the initialed event a25 and queues the sponsor-only attribution in a22. The remaining context miss, a09, is queued because the new employer differs from the roster. The prior behavior is reproducible at commit `172eaad55de7db8f0c78beb43d357d0fc8885430`.
 
-Recall treats a real event with an incorrect category as discovered. Relevance requires the correct category and is a stricter protocol signal than detection. It does not reproduce the proposal's human editorial rating. If a denominator is zero, the result is undefined. The recall denominator tracks candidate-corpus coverage, not public-news recall.
+The Wilson intervals are descriptive binomial intervals. Articles can repeat people or events. The intervals express small denominators without establishing population uncertainty for these convenience samples.
 
-## Comparison and failure analysis
+## Frozen challenge
 
-Run `python -m evaluation.run` from the repository root. Both methods see the same 32 articles and use the same name aliases, model, date window, deduplication and event-score threshold. The comparison isolates the gate that requires organization evidence plus headline-name or role evidence. There are no reviewer overrides in either row.
+`challenge.json` was authored and committed before running the matching changes. `challenge_before.json` records outputs from the prior context implementation. The ten cases cover generated initials, sponsorship wording, reliable affiliation evidence alongside sponsorship, and trusted-source role succession. The role-alert cases check approved publisher, incumbent name and role. They are synthetic, targeted cases. Success does not establish accuracy in a new population or for unrelated wording.
 
-| Method | Match precision | Fixture recall | Relevance proxy |
-| --- | ---: | ---: | ---: |
-| Name-only | 16/22 (72.7%) | 15/16 (93.8%) | 15/21 (71.4%) |
-| Context | 15/16 (93.8%) | 14/16 (87.5%) | 14/15 (93.3%) |
+## Public-record audit
 
-The context gate removes five automatically accepted namesakes and admits one in a22, where the employer sponsors the event but the named speaker is a different person. It sends the real employer change a09 to review, while both methods miss a25 because the unseen initialed name never becomes a candidate. With a review decision the example recovers a09. This demonstration is excluded from the headline results. An identical headline repeated on a second source is suppressed while the underlying pair remains in the audit.
+`pilot/evidence.json` contains the 16 public URLs and headlines, pseudonymous person IDs, reference labels, classification predictions, recorded linking decisions and review flags. It omits the roster, private aliases and original excerpts. The classifier uses vocabulary counts. `python -m evaluation.audit_pilot --check` reconstructs its prediction on each record from those counts and recomputes the audit totals. The underlying identity decisions were replayed with private inputs and can be checked against the labeled public evidence. They cannot be regenerated from the exported token counts.
 
-Thresholds 0.40, 0.55 and 0.75 produce the same three headline ratios. At 0.90, contextual recall falls to 13/16 and precision is 14/15 because the stronger classification filter does not address the identity error. Model scores are uncalibrated. These checks use the same small fixture and are descriptive. The design cannot infer relationships from word proximity, rule out every namesake, or estimate the coverage of approved live sources.
-
-## Independent follow-up procedure
-
-1. Fix the roster, approved source list, event definitions and dates before collecting the evaluation sample. Use consented or publicly documented professional identifiers.
-2. Have a reviewer who did not develop the tracker manually search those sources and label distinct in-scope events without seeing tracker output. Keep the evidence URL for every reference event and record ambiguity.
-3. Have a second reviewer label an overlapping sample independently, including accepted, queued and unmatched cases. Record coverage and disagreements, then resolve them with evidence before scoring.
-4. Compare source discovery against the benchmark. For digest relevance, have reviewers score against a short editorial rubric: specific Academy use, named alumnus, identifiable update and supporting source. Report reviewer coverage, disagreements, and raw fractions.
+The pilot category labels are relative to alumni milestones. An unrelated speaker or a successor who is not an alumnus can correctly generate an editorial lead without constituting a standard alumni event. The colleague independently surfaced six source records, and the Academy lead reported comparing event types for all 16. The two are different review tasks. Row-level independent event labels were not retained in this public export. The pilot is retrospective. News coverage, editing time, and scheduled operation remain unmeasured.

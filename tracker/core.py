@@ -2,6 +2,7 @@
 from datetime import date
 from hashlib import sha256
 from html import escape
+import re
 from urllib.parse import urlsplit
 
 from tracker.model import tokens
@@ -10,6 +11,42 @@ from tracker.model import tokens
 def contains(haystack, phrase):
     needle = " ".join(tokens(phrase))
     return bool(needle) and f" {needle} " in haystack
+
+
+_SPONSOR_BEFORE = re.compile(
+    r"(?:\b(?:sponsored|supported|funded|presented) by|\bin partnership with|"
+    r"\bwith (?:support|sponsorship) from|\bsponsors? include) $"
+)
+_SPONSOR_AFTER = re.compile(
+    r"^ (?:sponsored|sponsors|co sponsored|is (?:a|the) sponsor|"
+    r"was (?:a|the) sponsor|for (?:venue )?sponsorship)\b"
+)
+
+
+def name_forms(person):
+    names = [person["name"], *person["aliases"]]
+    variants = set()
+    for name in names:
+        words = tokens(name)
+        if len(words) >= 2 and re.fullmatch(r"[a-z]+", words[0]):
+            variants.add(" ".join([words[0][0], *words[1:]]))
+    return names, sorted(variants)
+
+
+def employment_mentions(title, body, organization):
+    """Allow a separate affiliation mention even if the organization also sponsors the event."""
+    phrase = " ".join(tokens(organization))
+    if not phrase:
+        return False
+    occurrence = re.compile(r"(?<!\S)" + re.escape(phrase) + r"(?!\S)")
+    for text in (title, body):
+        for clause in re.split(r"[.!?;\n؟؛]", text):
+            words = " " + " ".join(tokens(clause)) + " "
+            for match in occurrence.finditer(words):
+                if (not _SPONSOR_BEFORE.search(words[:match.start()])
+                        and not _SPONSOR_AFTER.search(words[match.end():])):
+                    return True
+    return False
 
 
 def pair_id(person_id, article_id):
@@ -54,6 +91,7 @@ def candidates(roster, articles, model, settings, method):
         raise ValueError("Invalid event threshold or deduplication window")
     unique_index(roster, "id")
     unique_index(articles, "id")
+    name_variants = [(person, *name_forms(person)) for person in roster]
     for article in articles:
         checked_url(article["url"])
         if not first_day <= date.fromisoformat(article["date"]) <= last_day:
@@ -63,15 +101,17 @@ def candidates(roster, articles, model, settings, method):
         headline = " " + " ".join(tokens(title)) + " "
         content = headline + " ".join(tokens(body)) + " "
         category, strength = model.predict(f"{title} {body}")
-        for person in roster:
-            names = [person["name"], *person["aliases"]]
-            if not any(contains(content, name) for name in names):
+        for person, names, initials in name_variants:
+            exact_name = any(contains(content, name) for name in names)
+            initial_match = not exact_name and any(contains(content, name) for name in initials)
+            if not exact_name and not initial_match:
                 continue
-            name_in_title = any(contains(headline, name) for name in names)
-            organizations = [term for term in person["organizations"] if contains(content, term)]
+            name_in_title = any(contains(headline, name) for name in names + initials)
+            mentions = [term for term in person["organizations"] if contains(content, term)]
+            organizations = [term for term in mentions if employment_mentions(title, body, term)]
             roles = [term for term in person["roles"] if contains(content, term)]
-            # Match whole phrases after script normalization. Retain the actual terms for review.
-            verified = bool(organizations and (name_in_title or roles))
+            # Generated initials have a higher ambiguity burden than explicit roster names.
+            verified = bool(organizations and (roles or (exact_name and name_in_title)))
             if method == "name-only":
                 identity = "accepted"
             elif verified:
@@ -95,7 +135,9 @@ def candidates(roster, articles, model, settings, method):
                 "pair_id": pair_id(person["id"], article["id"]),
                 "person_id": person["id"], "person": person["name"], **article,
                 "identity": identity, "identity_evidence": {"name_in_title": name_in_title,
+                                                            "initial_variant": initial_match,
                                                             "organizations": organizations,
+                                                            "sponsor_only_mentions": [term for term in mentions if term not in organizations],
                                                             "roles": roles},
                 "category": category, "model_score": round(strength, 6),
                 "automatic_status": status, "status": status, "reason": reason,

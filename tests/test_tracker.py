@@ -11,6 +11,7 @@ from tracker.__main__ import load, read_roster
 from tracker.core import apply_reviews, candidates, digest, render_digest, unique_index
 from tracker.feeds import feed_articles, fetch_feeds
 from tracker.model import EventModel, tokens
+from tracker.role_watch import role_flags
 
 
 class TrackerTests(unittest.TestCase):
@@ -35,7 +36,8 @@ class TrackerTests(unittest.TestCase):
         self.assertNotIn("p5:a19", {row["pair_id"] for row in rows.values()
                                    if row["status"] == "accepted"})
         self.assertNotIn("p7:a31", rows)
-        self.assertNotIn("p8:a25", rows)
+        self.assertEqual(rows["p8:a25"]["status"], "accepted")
+        self.assertTrue(rows["p8:a25"]["identity_evidence"]["initial_variant"])
         self.assertEqual(rows["p1:a03"]["identity"], "accepted")
 
     def test_name_only_accepts_an_unrelated_namesake(self):
@@ -43,6 +45,22 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(rows["p1:a04"]["status"], "accepted")
         rows = unique_index(self.run_fixture(), "pair_id")
         self.assertEqual(rows["p1:a04"]["status"], "review")
+
+    def test_sponsor_is_not_affiliation_evidence(self):
+        rows = unique_index(self.run_fixture(), "pair_id")
+        sponsor = rows["p6:a22"]
+        self.assertEqual(sponsor["status"], "review")
+        self.assertEqual(sponsor["identity_evidence"]["sponsor_only_mentions"], ["Aster Logistics"])
+
+    def test_role_watch_requires_approved_source_and_exact_role(self):
+        fixture = load("evaluation/challenge.json")
+        records = [row["article"] for row in fixture if row["article"]["id"] in
+                   {"h07", "h08", "h09", "h10"}]
+        roster = [{**person, "role_watch_domains": ["press.bluedune.example"]}
+                  if person["id"] == "p2" else person for person in self.roster]
+        flags = role_flags(roster, records, self.settings)
+        self.assertEqual([(flag["person_id"], flag["article_id"], flag["status"]) for flag in flags],
+                         [("p2", "h07", "review")])
 
     def test_classifier_accept_reject_and_uncertainty(self):
         rows = unique_index(self.run_fixture(), "pair_id")
@@ -102,8 +120,8 @@ class TrackerTests(unittest.TestCase):
             self.assertIn("15 digest events", result.stdout)
             self.assertEqual({p.name for p in Path(folder).iterdir()},
                              {"audit.json", "queue.json", "source_errors.json",
-                              "events.json", "digest.html"})
-            self.assertEqual(len(json.loads((Path(folder) / "queue.json").read_text())), 6)
+                              "events.json", "digest.html", "role_flags.json"})
+            self.assertEqual(len(json.loads((Path(folder) / "queue.json").read_text(encoding="utf-8"))), 7)
 
 
 class FeedTests(unittest.TestCase):

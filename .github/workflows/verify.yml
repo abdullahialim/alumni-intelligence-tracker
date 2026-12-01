@@ -1,0 +1,30 @@
+name: Verify tracker
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m tracker
+      - run: python -m unittest discover -s tests -v
+      - run: python -m evaluation.run --output run/reproduced-results.json
+      - name: Compare benchmark with committed results
+        run: python -c "import json,pathlib; read=lambda p:json.loads(pathlib.Path(p).read_text(encoding='utf-8')); assert read('evaluation/results.json') == read('run/reproduced-results.json')"
+      - name: Verify public pilot evidence and calculations
+        run: python -m evaluation.audit_pilot --check

@@ -1,0 +1,639 @@
+{
+  "roster_size": 12,
+  "records": [
+    {
+      "id": "R01",
+      "date": "2026-09-09",
+      "source": "Orbitworks",
+      "headline": "World’s Largest AI Infrastructure in Space announced by the president of the French Republic",
+      "url": "https://orbitworks.space/worlds-largest-ai-infrastructure-in-space-announced-by-the-president-of-the-french-republic/",
+      "reference_person": "P04",
+      "reference_event_type": "ai_adoption",
+      "confirmed_event": "E01",
+      "confirmed_digest": true,
+      "independent_discovery": true,
+      "very_relevant": true,
+      "classifier_features": {
+        "a": 1,
+        "ai": 1,
+        "and": 3,
+        "in": 1,
+        "of": 1,
+        "on": 1,
+        "the": 4,
+        "with": 1
+      },
+      "classifier_prediction": "other",
+      "classifier_score": 0.313839,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P04",
+            "status": "review",
+            "category": "other",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P04",
+            "status": "review",
+            "category": "other",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R02",
+      "date": "2026-09-17",
+      "source": "The Official Board",
+      "headline": "ADNOC Distribution News and Activities",
+      "url": "https://www.theofficialboard.com/news/adnoc-distribution",
+      "reference_person": "P08",
+      "reference_event_type": "appointment",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": true,
+      "classifier_features": {
+        "and": 3,
+        "artificial": 1,
+        "intelligence": 1,
+        "of": 2,
+        "promoted": 1,
+        "to": 1
+      },
+      "classifier_prediction": "ai_adoption",
+      "classifier_score": 0.676152,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P08",
+            "status": "accepted",
+            "category": "ai_adoption",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P08",
+            "status": "accepted",
+            "category": "ai_adoption",
+            "automatic_digest": true
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R03",
+      "date": "2026-09-21",
+      "source": "Abu Dhabi Media Office",
+      "headline": "Khaled bin Mohamed bin Zayed issues resolution appointing Saood Abdulaziz Al Hosani as Director General of Abu Dhabi Media Office",
+      "url": "https://www.mediaoffice.abudhabi/en/government-affairs/khaled-bin-mohamed-bin-zayed-issues-resolution-appointing-saood-abdulaziz-al-hosani-as-director-general-of-abu-dhabi-media-office/",
+      "reference_person": "P06",
+      "reference_event_type": "appointment",
+      "confirmed_event": "E02",
+      "confirmed_digest": true,
+      "independent_discovery": true,
+      "very_relevant": true,
+      "classifier_features": {
+        "as": 1,
+        "director": 1,
+        "of": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.382354,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P06",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P06",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R04",
+      "date": "2026-09-25",
+      "source": "Aletihad",
+      "headline": "EDB to host ‘Current of Growth’ exhibition in October, showcasing UAE-made products",
+      "url": "https://en.aletihad.ae/news/business/4694389/edb-to-host--current-of-growth--exhibition-in-october--showc",
+      "reference_person": "P07",
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "chief": 1,
+        "executive": 1,
+        "in": 1,
+        "of": 2,
+        "officer": 1,
+        "to": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.845498,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P07",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P07",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R05",
+      "date": "2026-09-25",
+      "source": "WAM",
+      "headline": "Emirates Development Bank to host ‘Current of Growth’ exhibition in October",
+      "url": "https://www.wam.ae/en/article/c2fauw4-emirates-development-bank-host-%E2%80%98current-growth%E2%80%99",
+      "reference_person": "P07",
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "chief": 1,
+        "executive": 1,
+        "in": 1,
+        "of": 2,
+        "officer": 1,
+        "to": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.845498,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P07",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P07",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R06",
+      "date": "2026-09-28",
+      "source": "Abu Dhabi Department of Community Development",
+      "headline": "DCD Leads Abu Dhabi’s Social Sector Participation in \"LIVEX 2026\"",
+      "url": "https://www.addcd.gov.ae/Media-Center/News/DCD-Leads-Abu-Dhabis-Social-Sector-Participation-in-LIVEX-2026",
+      "reference_person": null,
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": true,
+      "classifier_features": {
+        "a": 1,
+        "discussion": 1,
+        "in": 2,
+        "leads": 1,
+        "of": 2,
+        "panel": 1,
+        "the": 1
+      },
+      "classifier_prediction": "other",
+      "classifier_score": 0.624824,
+      "methods": {
+        "name-only": [],
+        "context": []
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R07",
+      "date": "2026-10-12",
+      "source": "Aletihad",
+      "headline": "وكيل دائرة التنمية الاقتصادية لـ «الاتحاد»: 235 مليار درهم استثمارات مستهدفة في 4 «مجمّعات اقتصادية» في أبوظبي",
+      "url": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A/4698090/%D9%88%D9%83%D9%8A%D9%84-%D8%AF%D8%A7%D8%A6%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D9%84%D9%80--%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF---235-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D8%B1%D9%87%D9%85%D8%A7%D8%B3",
+      "reference_person": "P10",
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "في": 2
+      },
+      "classifier_prediction": "speaking",
+      "classifier_score": 0.6363,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P10",
+            "status": "accepted",
+            "category": "speaking",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P10",
+            "status": "accepted",
+            "category": "speaking",
+            "automatic_digest": true
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R08",
+      "date": "2026-10-13",
+      "source": "The National",
+      "headline": "Sheikha Shamma bint Sultan appointed WEF executive fellow for science and innovation",
+      "url": "https://www.thenationalnews.com/news/uae/2026/10/13/sheikha-shamma-bint-sultan-appointed-wef-executive-fellow-for-science-and-innovation/",
+      "reference_person": "P11",
+      "reference_event_type": "appointment",
+      "confirmed_event": "E03",
+      "confirmed_digest": false,
+      "independent_discovery": true,
+      "very_relevant": false,
+      "classifier_features": {
+        "and": 1,
+        "appointed": 1,
+        "executive": 1,
+        "for": 1,
+        "innovation": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.601695,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P11",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P11",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R09",
+      "date": "2026-10-14",
+      "source": "Abu Dhabi Media Office",
+      "headline": "Shamma bint Sultan bin Khalifa named Executive Fellow of World Economic Forum’s Global Future Leaders’ Science, Discovery and Innovation pillar",
+      "url": "https://www.mediaoffice.abudhabi/en/economy/shamma-bint-sultan-bin-khalifa-named-executive-fellow-of-world-economic-forums-global-future-leaders-science-discovery-and-innovation-pillar/",
+      "reference_person": "P11",
+      "reference_event_type": "appointment",
+      "confirmed_event": "E03",
+      "confirmed_digest": true,
+      "independent_discovery": true,
+      "very_relevant": false,
+      "classifier_features": {
+        "and": 1,
+        "appointed": 1,
+        "executive": 1,
+        "forum": 2,
+        "innovation": 1,
+        "named": 1,
+        "of": 2,
+        "the": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.49137,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P11",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P11",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R10",
+      "date": "2026-10-14",
+      "source": "South China Morning Post",
+      "headline": "Dr Asma Al Mannaei discusses Abu Dhabi’s role in shaping the future of healthcare",
+      "url": "https://www.youtube.com/watch?v=2zihVbMvgIM",
+      "reference_person": "P05",
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": true,
+      "classifier_features": {
+        "at": 1,
+        "director": 1,
+        "executive": 1,
+        "in": 1,
+        "of": 3,
+        "role": 1,
+        "the": 3
+      },
+      "classifier_prediction": "award",
+      "classifier_score": 0.348449,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P05",
+            "status": "review",
+            "category": "award",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P05",
+            "status": "review",
+            "category": "award",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R11",
+      "date": "2026-10-21",
+      "source": "Future Health Summit program",
+      "headline": "FROM PREDICT TO PREVENT: HOW WEARABLES AND HEALTH SYSTEMS ARE WRITING THE NEXT CHAPTER OF HEALTH",
+      "url": "https://futurehealthinitiative.ae/wp-content/uploads/2025/12/summit-catalogue-future-health-2026.pdf#page=81",
+      "reference_person": "P05",
+      "reference_event_type": "speaking",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "and": 1,
+        "director": 1,
+        "executive": 1,
+        "of": 2,
+        "the": 1,
+        "to": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.782285,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P05",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ],
+        "context": [
+          {
+            "person": "P05",
+            "status": "accepted",
+            "category": "appointment",
+            "automatic_digest": true
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R12",
+      "date": "2026-10-29",
+      "source": "WAM",
+      "headline": "Al Kuwaiti underscores importance of AI in protecting financial oversight systems from cyberattacks",
+      "url": "https://www.wam.ae/en/article/c2zjlvt-kuwaiti-underscores-importance-protecting",
+      "reference_person": "P02",
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "ai": 1,
+        "for": 1,
+        "in": 1,
+        "of": 2,
+        "the": 1
+      },
+      "classifier_prediction": "award",
+      "classifier_score": 0.464325,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P02",
+            "status": "review",
+            "category": "award",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P02",
+            "status": "review",
+            "category": "award",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R13",
+      "date": "2026-11-06",
+      "source": "Al Ain Region Representative Office",
+      "headline": "His Highness Sheikh Hazza bin Zayed visits TAMM Factory and reviews Abu Dhabi’s journey towards AI-native government",
+      "url": "https://www.aard.gov.ae/Media-Centre/News/06-11-2026-2",
+      "reference_person": "P03",
+      "reference_event_type": "ai_adoption",
+      "confirmed_event": "E04",
+      "confirmed_digest": true,
+      "independent_discovery": false,
+      "very_relevant": true,
+      "classifier_features": {
+        "ai": 1,
+        "and": 1,
+        "director": 1,
+        "of": 1
+      },
+      "classifier_prediction": "appointment",
+      "classifier_score": 0.398912,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P03",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P03",
+            "status": "review",
+            "category": "appointment",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R14",
+      "date": "2026-11-06",
+      "source": "WAM",
+      "headline": "Hazza bin Zayed visits TAMM Factory, reviews Abu Dhabi’s journey towards AI-native government",
+      "url": "https://www.wam.ae/en/article/c34b2pg-hazza-bin-zayed-visits-tamm-factory-reviews-abu",
+      "reference_person": "P03",
+      "reference_event_type": "ai_adoption",
+      "confirmed_event": "E04",
+      "confirmed_digest": false,
+      "independent_discovery": true,
+      "very_relevant": false,
+      "classifier_features": {
+        "ai": 1,
+        "director": 1,
+        "of": 1
+      },
+      "classifier_prediction": "ai_adoption",
+      "classifier_score": 0.39565,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P03",
+            "status": "review",
+            "category": "ai_adoption",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P03",
+            "status": "review",
+            "category": "ai_adoption",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    },
+    {
+      "id": "R15",
+      "date": "2026-11-12",
+      "source": "Etihad Credit Insurance",
+      "headline": "Etihad Credit Insurance Appoints Bernar Kari as Interim CEO",
+      "url": "https://www.eci.gov.ae/en/news/etihad-credit-insurance-appoints-bernar-kari-as-interim-ceo",
+      "reference_person": null,
+      "reference_event_type": "other",
+      "confirmed_event": null,
+      "confirmed_digest": false,
+      "independent_discovery": true,
+      "very_relevant": true,
+      "classifier_features": {
+        "as": 1
+      },
+      "classifier_prediction": "other",
+      "classifier_score": 0.333756,
+      "methods": {
+        "name-only": [],
+        "context": []
+      },
+      "role_flags": [
+        "P01"
+      ]
+    },
+    {
+      "id": "R16",
+      "date": "2026-11-20",
+      "source": "WAM",
+      "headline": "Al Ain Book Festival 2026 highlights UAE’s leadership in cybersecurity",
+      "url": "https://www.wam.ae/en/article/c3cn5l4-ain-book-festival-2026-highlights-uae%E2%80%99s-leadership",
+      "reference_person": "P02",
+      "reference_event_type": "speaking",
+      "confirmed_event": "E05",
+      "confirmed_digest": true,
+      "independent_discovery": false,
+      "very_relevant": false,
+      "classifier_features": {
+        "a": 1,
+        "for": 1,
+        "guest": 1,
+        "in": 1,
+        "leadership": 1,
+        "of": 1,
+        "speaker": 1,
+        "the": 1
+      },
+      "classifier_prediction": "other",
+      "classifier_score": 0.319944,
+      "methods": {
+        "name-only": [
+          {
+            "person": "P02",
+            "status": "review",
+            "category": "other",
+            "automatic_digest": false
+          }
+        ],
+        "context": [
+          {
+            "person": "P02",
+            "status": "review",
+            "category": "other",
+            "automatic_digest": false
+          }
+        ]
+      },
+      "role_flags": []
+    }
+  ]
+}

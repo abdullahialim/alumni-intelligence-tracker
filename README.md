@@ -10,7 +10,7 @@ A command-line prototype for the MBZUAI Academy. It scans a frozen article corpu
 
 Abdullahi directed the tracker’s requirements for alumni matching, the source-linked review queue, and Academy follow-up. He supplied the pilot roster, checked pilot outputs against a colleague’s findings, rated record relevance, and identified the roster-change case that prompted the trial rule.
 
-The prototype, synthetic inputs, tests, evaluation code and report draft were developed with AI assistance after the proposal. Evaluation labels were constructed with the fictional scenarios and have no independent human adjudication. All sample names, employers, events and links are fictional.
+The prototype, synthetic inputs, tests, evaluation code and report draft were developed with AI assistance after the proposal. Evaluation labels were constructed with the fictional scenarios and have no independent human adjudication. The runnable demo and challenge cases are fictional. The public pilot evidence uses public sources and pseudonymous roster identifiers.
 
 ## Requirements and clean setup
 
@@ -42,13 +42,14 @@ On Windows PowerShell, use `py -3.12 -m venv .venv`, substitute `.venv\Scripts\p
 | `audit.json` | Every matched candidate, including rejected, queued and duplicate pairs |
 | `queue.json` | Unresolved candidates and their evidence |
 | `source_errors.json` | Per-feed request/parsing errors and malformed entries |
+| `role_flags.json` | Review-only role-change signals from approved employer publishers |
 
-An article with no roster name match creates no audit pair. Deduplication merges accepted records for the same person and event class only when URL or normalized headline matches within the configured date window. It keeps the earliest record and links suppressed pairs in the audit. Cross-language and paraphrased duplicates can pass through.
+An article with no roster name match creates no identity audit pair. A separate role check can still flag it. Deduplication merges accepted records for the same person and event class only when URL or normalized headline matches within the configured date window. It keeps the earliest record and links suppressed pairs in the audit. Cross-language and paraphrased duplicates can pass through.
 
 ## Configuration and live inputs
 
 - See `python -m tracker --help` for all flags. The default files reproduce the frozen demo.
-- The roster accepts JSON or UTF-8 CSV exported from a spreadsheet. The fields are `id,name,aliases,organizations,roles`. JSON uses lists for the last three. CSV uses pipe-separated values. Use persistent person IDs and only necessary professional identifiers.
+- The roster accepts JSON or UTF-8 CSV exported from a spreadsheet. The fields are `id,name,aliases,organizations,roles`. JSON uses lists for the last three. CSV uses pipe-separated values. Use persistent person IDs and only necessary professional identifiers. Optional `role_watch_domains` uses a list in JSON or pipe-separated exact employer publisher hostnames in CSV. The watch compares explicit appointment headlines from those hosts against roles on file. It writes a review flag without altering the roster or digest.
 - The frozen article contract is JSON with `id,source,url,title,date,excerpt`. Dates use ISO `YYYY-MM-DD` and the window is inclusive. Keep article IDs unique and stable. Feed article IDs are derived from source URL.
 - For live collection, copy `config/feeds.example.json` to `private/feeds.json` and replace placeholders with approved, publicly accessible RSS 2.0 or Atom URLs. Copy `config/demo.json` to `private/settings.json`, set the date range and remove the synthetic notice. Put a UTF-8 roster export at `private/roster.csv`. Then run `python -m tracker --roster private/roster.csv --config private/settings.json --feeds private/feeds.json --output run/live`. Only configured feed endpoints are requested. Their entries supply URLs, dates, headlines, and excerpts. The tracker uses dates in UTC for timestamped entries. Requests time out after 10 seconds. An exit code of 2 means there is partial data or a source/entry failure and output was still written. An exit code of 1 means input or output processing failed.
 - Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting, a live feed run, email delivery, live K2 Horizon inference, JAIS access, translation and scheduler operation were not validated. There is no LinkedIn integration.
@@ -74,6 +75,7 @@ For a hosted server, copy the template to `private/k2-horizon.json`, set the ful
 - `tracker/horizon.py`: optional K2 Horizon chat adapter for review suggestions.
 - `tracker/model.py`: bilingual text normalization and supervised milestone classifier.
 - `tracker/core.py`: contextual identity gate, review decisions, deduplication and digest generation.
+- `tracker/role_watch.py`: separate review-only route for employer appointments.
 - `data/`: versioned synthetic roster, frozen articles and separate training text.
 - `config/`: demo settings and source/review templates.
 - `tests/`: unit and CLI integration tests.
@@ -81,4 +83,12 @@ For a hosted server, copy the template to `private/k2-horizon.json`, set the ful
 
 ## Evaluation
 
-Read [evaluation/README.md](evaluation/README.md) for the exact denominators, scope, findings and independent-review procedure. The recorded comparison runs both methods with the same articles, roster, classifier, deduplication and cutoff. The name-only baseline bypasses only the identity-evidence gate. The default gate raises precision from 16/22 to 15/16 while reducing fixture recall from 15/16 to 14/16. The default narrowly misses the proposal's 95% precision target. These are sample results. The feed tests use offline responses, and the sample does not measure live coverage or editorial judgment.
+Read [evaluation/README.md](evaluation/README.md) for denominators, uncertainty, challenge design, and pilot evidence. Both matching methods share the same inputs, classifier, deduplication, and cutoff. On the original fictional cases, the updated context gate reaches 16/16 accepted-pair precision and surfaces 15/16 reference events. The old context gate scored 15/16 and 14/16. The rules were revised after reviewing two cases in that corpus.
+
+GitHub Actions is configured to run the tests, compare committed benchmark results, and check the public pilot evidence on Ubuntu and Windows with Python 3.12 and 3.13. See the [workflow runs](https://github.com/abdullahialim/alumni-intelligence-tracker/actions/workflows/verify.yml) for actual CI status. To recalculate the public pilot tables, run:
+
+```sh
+python -m evaluation.audit_pilot --check
+```
+
+The pilot audit verifies classifier outputs from training-vocabulary token counts and recomputes summaries from recorded decisions. The private Academy roster and full frozen inputs are required to rerun identity linking from scratch.

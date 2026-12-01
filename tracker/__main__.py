@@ -9,6 +9,7 @@ from tracker.core import apply_reviews, candidates, digest, render_digest
 from tracker.feeds import fetch_feeds
 from tracker.horizon import HorizonClient, annotate_queue
 from tracker.model import EventModel
+from tracker.role_watch import role_flags
 
 
 def load(path):
@@ -25,8 +26,8 @@ def read_roster(path):
         with path.open(encoding="utf-8-sig", newline="") as stream:
             rows = list(csv.DictReader(stream))
         for row in rows:
-            for field in ("aliases", "organizations", "roles"):
-                row[field] = [part.strip() for part in row[field].split("|") if part.strip()]
+            for field in ("aliases", "organizations", "roles", "role_watch_domains"):
+                row[field] = [part.strip() for part in (row.get(field) or "").split("|") if part.strip()]
         return rows
     return load(path)
 
@@ -49,7 +50,8 @@ def main():
         else:
             articles, errors = load(args.articles), []
         model = EventModel(load(args.training))
-        rows = candidates(read_roster(args.roster), articles, model, settings, "context")
+        roster = read_roster(args.roster)
+        rows = candidates(roster, articles, model, settings, "context")
         if args.reviews:
             apply_reviews(rows, load(args.reviews))
         k2_errors = {}
@@ -57,12 +59,14 @@ def main():
             client = HorizonClient(load(args.k2_horizon_config))
             k2_errors = annotate_queue(rows, client)
         accepted = digest(rows, settings["dedup_days"])
+        flags = role_flags(roster, articles, settings)
         folder = Path(args.output)
         folder.mkdir(parents=True, exist_ok=True)
         save(folder / "audit.json", rows)
         save(folder / "queue.json", [row for row in rows if row["status"] == "review"])
         save(folder / "source_errors.json", errors)
         save(folder / "events.json", accepted)
+        save(folder / "role_flags.json", flags)
         (folder / "digest.html").write_text(render_digest(accepted, settings, errors), encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"Tracker input or output error: {exc}", file=sys.stderr)
