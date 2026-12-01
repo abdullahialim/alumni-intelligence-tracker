@@ -1,0 +1,142 @@
+[
+  {
+    "article": {
+      "id": "h01",
+      "date": "2026-11-11",
+      "title": "O. Haddad to keynote coastal energy forum",
+      "excerpt": "O. Haddad, research director at Blue Dune Energy, will deliver a keynote address at the conference.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h01"
+    },
+    "person_id": "p2",
+    "event_type": "speaking",
+    "expected": "accept",
+    "condition": "Initialed true speaker"
+  },
+  {
+    "article": {
+      "id": "h02",
+      "date": "2026-11-12",
+      "title": "M. Al Nouri receives a regional award",
+      "excerpt": "M. Al Nouri received an award for ceramics. The organizers thanked Cedar Transit for venue sponsorship.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h02"
+    },
+    "person_id": "p1",
+    "event_type": "award",
+    "expected": "not_accept",
+    "condition": "Initialed namesake and sponsor"
+  },
+  {
+    "article": {
+      "id": "h03",
+      "date": "2026-11-13",
+      "title": "Tariq Rahman to give conference keynote",
+      "excerpt": "The keynote speaker will be jazz artist Tariq Rahman. The event is sponsored by Aster Logistics.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h03"
+    },
+    "person_id": "p6",
+    "event_type": "speaking",
+    "expected": "not_accept",
+    "condition": "Sponsor precedes employer"
+  },
+  {
+    "article": {
+      "id": "h04",
+      "date": "2026-11-14",
+      "title": "Lina Mansour to speak at the Digital Care Summit",
+      "excerpt": "The keynote program was organized in partnership with Harbor Health. The guest speaker is an independent designer.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h04"
+    },
+    "person_id": "p3",
+    "event_type": "speaking",
+    "expected": "not_accept",
+    "condition": "Partner precedes employer"
+  },
+  {
+    "article": {
+      "id": "h05",
+      "date": "2026-11-15",
+      "title": "Tariq Rahman to give the logistics keynote",
+      "excerpt": "Tariq Rahman, technology director at Aster Logistics, will deliver the keynote. The forum is sponsored by Aster Logistics.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h05"
+    },
+    "person_id": "p6",
+    "event_type": "speaking",
+    "expected": "accept",
+    "condition": "Independent job evidence plus sponsor mention"
+  },
+  {
+    "article": {
+      "id": "h06",
+      "date": "2026-11-16",
+      "title": "Y. Karim delivers a keynote at the Data Council",
+      "excerpt": "The data director at Red Maple Finance, Y. Karim, was a keynote speaker at the conference.",
+      "source": "Fictional challenge source",
+      "url": "https://bulletin.example/h06"
+    },
+    "person_id": "p8",
+    "event_type": "speaking",
+    "expected": "accept",
+    "condition": "Initialed true speaker with expanded organization"
+  },
+  {
+    "article": {
+      "id": "h07",
+      "date": "2026-11-17",
+      "title": "Blue Dune Energy appoints Kim Park as interim research director",
+      "excerpt": "The company announced the interim appointment today and said Kim Park will begin next month.",
+      "source": "Fictional challenge source",
+      "url": "https://press.bluedune.example/h07"
+    },
+    "person_id": "p2",
+    "event_type": "appointment",
+    "expected": "role_flag",
+    "condition": "First-party succession without incumbent named"
+  },
+  {
+    "article": {
+      "id": "h08",
+      "date": "2026-11-18",
+      "title": "Blue Dune Energy appoints Kim Park as interim research director",
+      "excerpt": "A blog reports a possible appointment by Blue Dune Energy.",
+      "source": "Fictional challenge source",
+      "url": "https://unverified.example/h08"
+    },
+    "person_id": "p2",
+    "event_type": "appointment",
+    "expected": "no_role_flag",
+    "condition": "Unapproved publisher"
+  },
+  {
+    "article": {
+      "id": "h09",
+      "date": "2026-11-19",
+      "title": "Blue Dune Energy appoints Omar Haddad as research director",
+      "excerpt": "Omar Haddad has been appointed as research director at Blue Dune Energy.",
+      "source": "Fictional challenge source",
+      "url": "https://press.bluedune.example/h09"
+    },
+    "person_id": "p2",
+    "event_type": "appointment",
+    "expected": "no_role_flag",
+    "condition": "Incumbent is named"
+  },
+  {
+    "article": {
+      "id": "h10",
+      "date": "2026-11-20",
+      "title": "Blue Dune Energy appoints Kim Park as interim marketing director",
+      "excerpt": "The interim appointment concerns the marketing department.",
+      "source": "Fictional challenge source",
+      "url": "https://press.bluedune.example/h10"
+    },
+    "person_id": "p2",
+    "event_type": "appointment",
+    "expected": "no_role_flag",
+    "condition": "Different role"
+  }
+]

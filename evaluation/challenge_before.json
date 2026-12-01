@@ -1,0 +1,55 @@
+{
+  "commit": "172eaad55de7db8f0c78beb43d357d0fc8885430",
+  "cases": [
+    {
+      "id": "h01",
+      "decision": "no_match",
+      "role_flag": false
+    },
+    {
+      "id": "h02",
+      "decision": "no_match",
+      "role_flag": false
+    },
+    {
+      "id": "h03",
+      "decision": "accepted",
+      "role_flag": false
+    },
+    {
+      "id": "h04",
+      "decision": "accepted",
+      "role_flag": false
+    },
+    {
+      "id": "h05",
+      "decision": "accepted",
+      "role_flag": false
+    },
+    {
+      "id": "h06",
+      "decision": "no_match",
+      "role_flag": false
+    },
+    {
+      "id": "h07",
+      "decision": "no_match",
+      "role_flag": false
+    },
+    {
+      "id": "h08",
+      "decision": "no_match",
+      "role_flag": false
+    },
+    {
+      "id": "h09",
+      "decision": "accepted",
+      "role_flag": false
+    },
+    {
+      "id": "h10",
+      "decision": "no_match",
+      "role_flag": false
+    }
+  ]
+}
