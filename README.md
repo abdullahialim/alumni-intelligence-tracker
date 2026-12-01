@@ -8,6 +8,8 @@ A command-line prototype for the MBZUAI Academy. It scans a frozen article corpu
 | --- | --- |
 | Abdullahi Alim | Project proposal, Academy use case, intended users and original evaluation objectives |
 
+Abdullahi directed the tracker’s requirements for alumni matching, the source-linked review queue, and Academy follow-up. He supplied the pilot roster, checked pilot outputs against a colleague’s findings, rated record relevance, and identified the roster-change case that prompted the trial rule.
+
 The prototype, synthetic inputs, tests, evaluation code and report draft were developed with AI assistance after the proposal. Evaluation labels were constructed with the fictional scenarios and have no independent human adjudication. All sample names, employers, events and links are fictional.
 
 ## Requirements and clean setup
