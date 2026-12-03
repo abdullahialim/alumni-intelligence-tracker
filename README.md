@@ -26,7 +26,7 @@ python -m evaluation.run --output run/reproduced-results.json
 diff -u evaluation/results.json run/reproduced-results.json
 ```
 
-On Windows PowerShell, use `py -3.12 -m venv .venv`, substitute `.venv\Scripts\python.exe` for `python`, and use `Compare-Object (Get-Content evaluation/results.json) (Get-Content run/reproduced-results.json)` in place of `diff`. The Windows instructions have not been tested.
+On Windows PowerShell, use `py -3.12 -m venv .venv`, substitute `.venv\Scripts\python.exe` for `python`, and use `Compare-Object (Get-Content evaluation/results.json) (Get-Content run/reproduced-results.json)` in place of `diff`. The core commands are also checked by Windows CI.
 
 ## Use
 
@@ -52,7 +52,29 @@ An article with no roster name match creates no identity audit pair. A separate 
 - The roster accepts JSON or UTF-8 CSV exported from a spreadsheet. The fields are `id,name,aliases,organizations,roles`. JSON uses lists for the last three. CSV uses pipe-separated values. Use persistent person IDs and only necessary professional identifiers. Optional `role_watch_domains` uses a list in JSON or pipe-separated exact employer publisher hostnames in CSV. The watch compares explicit appointment headlines from those hosts against roles on file. It writes a review flag without altering the roster or digest.
 - The frozen article contract is JSON with `id,source,url,title,date,excerpt`. Dates use ISO `YYYY-MM-DD` and the window is inclusive. Keep article IDs unique and stable. Feed article IDs are derived from source URL.
 - For live collection, copy `config/feeds.example.json` to `private/feeds.json` and replace placeholders with approved, publicly accessible RSS 2.0 or Atom URLs. Copy `config/demo.json` to `private/settings.json`, set the date range and remove the synthetic notice. Put a UTF-8 roster export at `private/roster.csv`. Then run `python -m tracker --roster private/roster.csv --config private/settings.json --feeds private/feeds.json --output run/live`. Only configured feed endpoints are requested. Their entries supply URLs, dates, headlines, and excerpts. The tracker uses dates in UTC for timestamped entries. Requests time out after 10 seconds. An exit code of 2 means there is partial data or a source/entry failure and output was still written. An exit code of 1 means input or output processing failed.
-- Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting, a live feed run, email delivery, live K2 Horizon inference, JAIS access, translation and scheduler operation were not validated. There is no LinkedIn integration.
+- Run offline against a frozen snapshot by passing `--articles` and omitting `--feeds`. Keep private inputs under `private/`. The model trains in memory from the versioned `data/training.json`; `--training` can point at a replacement corpus in the same format. Institutional hosting and live scheduling, email delivery, live K2 Horizon inference, JAIS access, and translation were not validated. There is no LinkedIn integration.
+
+## Run history, model versions, and scheduling
+
+Pass `--db run/tracker.sqlite3` to archive a run. The SQLite registry stores one version per distinct training snapshot and classifier implementation, a timestamped run row, and the five JSON outputs. Run metadata includes status, source mode, input fingerprint and the Git commit in GitHub Actions. A receipt links each exported run to its model version. Registry, run, and archive writes commit together. Partial feed runs retain available results and errors.
+
+```sh
+python -m tracker --db run/tracker.sqlite3 --output run/first
+python -m tracker.store --db run/tracker.sqlite3
+python -m tracker --db run/tracker.sqlite3 --model-version VERSION_ID --output run/replay
+```
+
+Use the version ID in `run/first/run_receipt.json`. It is derived from SHA-256 fingerprints of the classifier source and canonical training data. The registry keeps the training snapshot so replay does not depend on the current training file. Algorithm changes require the matching code revision. Add `--run RUN_ID` to the history command to read one run's archived results.
+
+The [scheduled demo](https://github.com/abdullahialim/alumni-intelligence-tracker/actions/workflows/scheduled-demo.yml) is configured to run daily at 02:23 UTC (06:23 Dubai) and supports manual dispatch. It replays the fictional fixture twice, verifies the same saved version and outputs, then uploads the SQLite database and exports for 14 days. Each hosted execution has its own database. The schedule uses no real roster or credentials.
+
+To schedule approved live feeds, use an Academy-managed scheduler, a persistent private database path, and a separate output directory for each run. For example, the scheduled task can invoke the following command from the repository root, substituting the date in the output directory:
+
+```sh
+python -m tracker --roster private/roster.csv --feeds private/feeds.json --config private/settings.json --lookback-days 7 --db private/tracker.sqlite3 --output private/runs/2026-12-03
+```
+
+`--lookback-days` is an inclusive UTC date window for feed mode. Keep the live database and exports private because archived evidence can include roster-linked information. A host that needs one shared history across runs must retain its database between executions.
 
 ## Optional K2 Horizon review suggestions
 
@@ -76,6 +98,7 @@ For a hosted server, copy the template to `private/k2-horizon.json`, set the ful
 - `tracker/model.py`: bilingual text normalization and supervised milestone classifier.
 - `tracker/core.py`: contextual identity gate, review decisions, deduplication and digest generation.
 - `tracker/role_watch.py`: separate review-only route for employer appointments.
+- `tracker/store.py`: SQLite model registry, run archive, and history inspection.
 - `data/`: versioned synthetic roster, frozen articles and separate training text.
 - `config/`: demo settings and source/review templates.
 - `tests/`: unit and CLI integration tests.

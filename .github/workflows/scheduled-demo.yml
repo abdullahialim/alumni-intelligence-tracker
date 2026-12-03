@@ -1,0 +1,41 @@
+name: Scheduled tracker demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tracker/**'
+      - 'data/**'
+      - 'config/demo.json'
+      - '.github/workflows/scheduled-demo.yml'
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Archive the fixture run and replay its saved model version
+        shell: bash
+        run: |
+          python -m tracker --db run/tracker.sqlite3 --output run/first
+          version=$(python -c 'import json; print(json.load(open("run/first/run_receipt.json"))["model_version"])')
+          python -m tracker --db run/tracker.sqlite3 --model-version "$version" --output run/replay
+          diff -u run/first/audit.json run/replay/audit.json
+          diff -u run/first/events.json run/replay/events.json
+          python -m tracker.store --db run/tracker.sqlite3 > run/history.json
+          python -c 'import json; x=json.load(open("run/history.json")); assert len(x["models"]) == 1 and len(x["runs"]) == 2 and all(r["status"] == "complete" for r in x["runs"])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fictional-fixture-replay
+          path: run/
+          if-no-files-found: error
+          retention-days: 14
